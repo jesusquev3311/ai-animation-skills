@@ -1,4 +1,8 @@
-# Claude animation skills
+# AI Animation Skills
+
+This repository is a fork of [Claude Animation Skills](https://github.com/artemnovitckii/claude-animation-skills), adapted to support Codex alongside Claude Code. The original project and its author are credited below.
+
+The animation skills and renderer are shared; a small adapter installs the skills where Codex can discover them.
 
 Type `/ps2 grandma outruns the cops` in Claude Code and get a finished vertical animation. No footage, no editing app, and everything renders on your own computer.
 
@@ -42,6 +46,34 @@ Then open Claude Code anywhere and type a skill's name with your idea.
 - **Slow downloads:** if IPv6 stalls on your network, the setup switches to IPv4 by itself. `ANIM_IPV4=1 ./install.sh` forces it.
 - **As a plugin:** run `/plugin marketplace add artemnovitckii/claude-animation-skills`, then `/plugin install animation-skills@claude-animation-skills`. The names get a prefix (`/animation-skills:graph`). The git clone above is the route tested end to end.
 
+### Codex
+
+Codex support links the skills in this clone into Codex's skill directory. It keeps the original skill files and uses the same local renderer and setup as Claude Code.
+
+```bash
+git clone https://github.com/artemnovitckii/claude-animation-skills.git ~/claude-animation-skills
+cd ~/claude-animation-skills
+nvm install && nvm use
+./install-codex.sh
+```
+
+Start a new Codex session after installation. Ask Codex for an animation and name the style, for example, “Create a `/vox` animation explaining why planes avoid Tibet.” Codex selects the installed skill, follows its `SKILL.md`, creates the input spec or project, runs the documented build command, and returns the rendered MP4 and contact sheet. You can also ask to use a skill by its name, such as “Use the `graph` skill to animate this data.”
+
+- **Install location:** by default, skills are linked into `~/.codex/skills/`. Set `CODEX_HOME` to use another Codex home, or set `CODEX_SKILLS_DIR` to choose the skills directory directly.
+- **Update:** run `git pull && ./install-codex.sh` from the clone, then start a new Codex session to pick up changed skill instructions.
+- **Voice:** add `--voice` on the first install when you plan to use `/stick-figure` or `/zach-3d-films`: `./install-codex.sh --voice`. This downloads the local voice and timing models (about 1 GB).
+- **Shared prerequisites:** Codex uses the same macOS/Linux requirements listed above: ffmpeg, Node.js 22+ and Python 3.9+. Voice setup needs Python 3.10 to 3.13.
+- **Details:** see [the Codex adapter notes](docs/agents/codex.md) and [the skill interface](docs/skill-interface.md).
+
+## Changelog
+
+### Codex support
+
+- Added `install-codex.sh`, which links each repository skill into Codex's skill directory and runs the shared kit setup. Existing non-link skill directories are left in place.
+- Documented the shared skill package contract so other agents can discover and run the same skills without changing their creative instructions or renderer.
+- Added Codex adapter notes for skill paths, setup options, and invocation. Use the `CODEX_HOME` or `CODEX_SKILLS_DIR` environment variables to customize installation.
+- Added this README guide with installation, update, voice setup, and usage instructions.
+
 ## What to expect
 
 - **Most skills are quick.** You get an mp4 (1080x1920, 30 fps, no sound) and a contact sheet with Instagram's safe area marked. The 2D ones render in about 10 seconds, the 3D ones in about 1.5 to 2.5 minutes.
@@ -62,7 +94,7 @@ kit/words.py                    word timings for a voiceover (Parakeet, on your 
 kit/setup.sh                    one-time setup
 ```
 
-`install.sh` links every skill into `~/.claude/skills/` and runs the one-time setup. To add a quick skill, copy a folder like `skills/graph`, change `template.html` (read the spec from `const SPEC = __SPEC__`) and its `DEFAULTS` in `build.py`, then run `./install.sh` again.
+`install.sh` links every skill into `~/.claude/skills/`; `install-codex.sh` links them into Codex's skills directory. Both run the one-time shared setup. To add a quick skill, copy a folder like `skills/graph`, change `template.html` (read the spec from `const SPEC = __SPEC__`) and its `DEFAULTS` in `build.py`, then rerun the installer for the agent you use.
 
 </details>
 
@@ -78,10 +110,11 @@ For Codex, run `./install-codex.sh` from the clone. See [the Codex adapter notes
 
 ## Credits
 
+- Original project by [Artem Novitckii](https://novitckii.com): [Claude Animation Skills](https://github.com/artemnovitckii/claude-animation-skills).
 - [HyperFrames](https://github.com/heygen-com/hyperframes) by HeyGen renders the quick skills. [three.js](https://threejs.org) draws the 3D, [GSAP](https://gsap.com) drives the 2D animation and [Playwright](https://playwright.dev) runs the engines' headless Chrome. They are installed at setup, not included here.
 - The free voice is [Kokoro](https://github.com/thewh1teagle/kokoro-onnx) and the word timings come from NVIDIA's Parakeet through [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx), both downloaded at setup.
 - The fonts are Inter, Inter Tight, Poppins, JetBrains Mono, Montserrat, Pixelify Sans, Newsreader, Archivo Black and Lora, all under the SIL Open Font License 1.1 (see the `OFL-*.txt` files in `kit/fonts`).
 - The map in `/vox` uses coastlines from [Natural Earth](https://www.naturalearthdata.com) and relief from NOAA's ETOPO1, both public domain.
 - The skills are named after the looks they make. They aren't affiliated with or endorsed by Sony, Electronic Arts, Roblox Corporation, Anthropic, Vox Media, Mojang, Kurzgesagt, Dan Koe or Zack D. Films, and they include no game files, logos or footage from them.
 
-Made by [Artem Novitckii](https://novitckii.com). MIT licensed.
+Fork maintained by [jesusquev3311](https://github.com/jesusquev3311). MIT licensed.
