@@ -13,7 +13,9 @@ if (-not (Get-Command ffmpeg -ErrorAction SilentlyContinue)) {
   Refresh-Path
   if (-not (Get-Command ffmpeg -ErrorAction SilentlyContinue)) { throw 'ffmpeg installed but not on PATH yet: open a new terminal and run this again' }
 }
-if (-not (Get-Command npm -ErrorAction SilentlyContinue)) { throw 'Node.js 18+ is missing: winget install OpenJS.NodeJS.LTS' }
+if (-not (Get-Command npm -ErrorAction SilentlyContinue) -or -not (Get-Command node -ErrorAction SilentlyContinue)) { throw 'Node.js 22+ is missing: install Node 22 or newer, then rerun setup' }
+$nodeMajor = [int]((node --version).TrimStart('v').Split('.')[0])
+if ($nodeMajor -lt 22) { throw 'Node.js 22+ is required by HyperFrames; this project pins Node 22 in .nvmrc' }
 
 # Real Python (skip the Microsoft Store python3 stub)
 $pyExe = $null; $pyArgs = @()

@@ -13,7 +13,9 @@ trap 'rm -rf "$TMP"' EXIT
 command -v ffmpeg >/dev/null || { echo "ffmpeg is missing. Mac: brew install ffmpeg"; exit 1; }
 # the first start of a fresh ffmpeg can take seconds (macOS scans it), longer than HyperFrames waits; start it once now
 ffmpeg -version >/dev/null 2>&1 || { echo "ffmpeg is installed but does not run: try  ffmpeg -version"; exit 1; }
-command -v npm >/dev/null || { echo "Node.js 18+ is missing. Mac: brew install node"; exit 1; }
+command -v npm >/dev/null && command -v node >/dev/null || { echo "Node.js 22+ is missing. Install Node 22 or newer, then run nvm use from the repo root if you use nvm."; exit 1; }
+NODE_MAJOR=$(node -p "Number(process.versions.node.split('.')[0])")
+[ "$NODE_MAJOR" -ge 22 ] || { echo "Node.js 22+ is required by HyperFrames; this project pins Node 22 in .nvmrc."; exit 1; }
 PY=$(command -v python3) || { echo "python3 is missing"; exit 1; }
 "$PY" -c 'import sys; sys.exit(0 if sys.version_info >= (3, 9) else 1)' || { echo "python 3.9+ is needed"; exit 1; }
 

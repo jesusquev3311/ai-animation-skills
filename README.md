@@ -26,7 +26,7 @@ Type `/ps2 grandma outruns the cops` in Claude Code and get a finished vertical 
 
 ## Install
 
-You need macOS or Linux with **ffmpeg**, **Node.js 18+** and **Python 3.9+**.
+You need macOS or Linux with **ffmpeg**, **Node.js 22+** and **Python 3.9+**. The `.nvmrc` selects Node 22; with nvm, run `nvm install && nvm use` from the repo root.
 
 ```bash
 brew install ffmpeg node        # if you don't have them
@@ -69,6 +69,12 @@ kit/setup.sh                    one-time setup
 ## Community add-ons
 
 - [castfig](https://github.com/BarakBurger/castfig) by BarakBurger gives `/stick-figure` more than one body: builds, outfits, hairstyles, beards, glasses, animals and pets, on top of the same rig. It loads after `chars.js` and changes nothing else. A 3D version for `/zach-d-films` comes with it.
+
+## For agent integrations
+
+The repository-level contract for skill packages, build inputs, outputs, and shared kit paths is documented in [docs/skill-interface.md](docs/skill-interface.md). Agent integrations should adapt discovery and invocation while keeping each skill's creative instructions and renderer intact.
+
+For Codex, run `./install-codex.sh` from the clone. See [the Codex adapter notes](docs/agents/codex.md) for path configuration and setup details.
 
 ## Credits
 
